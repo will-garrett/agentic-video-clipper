@@ -1,0 +1,27 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/draft/mcp-config.json",
+  "mcpServers": {
+    "orkas-videostudio": {
+      "command": "npx",
+      "args": ["--yes", "--package=@orkas-ai/video-studio", "ovs-mcp"],
+      "env": {
+        "PATH": "${PATH}"
+      },
+      "description": "Orkas VideoStudio stdio MCP — mirrors the `ovs` CLI for media inspection, timeline assembly, and verified MP4 export. Requires Node >= 22 and ffmpeg/ffprobe. Install: npm install -g @orkas-ai/video-studio && ovs doctor. Source: https://github.com/Orkas-AI/Orkas-VideoStudio"
+    },
+    "ffmpeg-skill": {
+      "command": "python3",
+      "args": ["${FFMPEG_SKILL_ROOT}/mcp/server.py"],
+      "env": {
+        "FFMPEG_SKILL_MCP_TOOLS": "probe,cut,fit,caption,loudness,join,audio,export,verify,check",
+        "PATH": "${PATH}"
+      },
+      "description": "FFmpeg Skill stdio MCP — cuts, loudness normalization, 9:16 reframing, caption burn-in. Requires FFmpeg >= 6.1 and Python >= 3.10. Install: npm i -g ffmpeg-skill && set FFMPEG_SKILL_ROOT to the package checkout, or clone https://github.com/kajisho5/ffmpeg-skill. Launch: python3 mcp/server.py"
+    }
+  },
+  "notes": {
+    "voicestudio": "VoiceStudio mounts MCP at http://127.0.0.1:3900/mcp/ (Streamable HTTP) once the local backend is running — not stdio. Set OMNIVOICE_MCP_OUTPUT_MODE=files and OMNIVOICE_MCP_BASE_PATH to a shared work dir. Docs: https://github.com/debpalash/VoiceStudio/blob/main/docs/mcp.md",
+    "ollama": "Ollama is a local HTTP daemon (default http://127.0.0.1:11434), not an MCP server. Install: curl -fsSL https://ollama.com/install.sh | sh && ollama pull llama3.2",
+    "fallback": "This project's Python pipeline falls back to direct ffmpeg / espeak-ng / heuristic scoring when MCP servers or daemons are unavailable so make demo always works offline."
+  }
+}
